@@ -1,38 +1,89 @@
-I'm editing a ServiceNow Platform Analytics Workspace dashboard called "RTB Trade Support - Problem Management" for executives. I have NO admin access, and I cannot create formulas or indicators. I can only add and edit data visualization widgets (Single score, Bar, Donut, Line, Table) on the Problem table, with widget filters, colors, thresholds, drill-down, dashboard filters, and scheduling.
+Here's a summary report structure you can fill from your ServiceNow data.
 
-CURRENT WIDGETS AND VALUES
-Opening Backlog 2026 = 35, Opened YTD = 100, Closed YTD = 93, Current Backlog = 42, Vendor = 21, Lloyds = 21, 365+ Days Open = 6, RCA Not Recorded = 23, Stale Backlog (30+ days) = 11. Charts and tables: 2026 monthly Opened vs Closed, Annual Opened vs Closed, Backlog by Opening Year, Backlog by Business Service, Backlog by State, Backlog by Priority (100% "3 - Moderate"), Closed YTD by Root Cause (18 are "(empty)"), Closed YTD by Resolution Outcome.
+**Production Problem Review: 2026**
 
-Give me click-by-click steps in the current Platform Analytics Workspace UI, with exact menu names. If an option may be missing because of permissions, give a workaround. Cover these tasks in order:
+**1. Executive summary (3-4 lines)**
+- X problems opened, Y closed, Z still open
+- Key message: e.g., "Repeat issues and change-related failures drove most impact"
+- Top 3 asks for next year
 
-1. LAYOUT (12-column grid, drag and resize)
-   Row 1: Opening, Opened, Closed, Current Backlog (2 columns each), 365+ Days and RCA Not Recorded (1 column each), Stale Backlog (2 columns). If 1-column tiles are too narrow, use two rows: 4 KPIs at 3 columns, then 3 risk tiles at 4 columns.
-   Row 2: 2026 monthly flow (7), Annual flow (5).
-   Row 3: Backlog by State, Backlog Age (new), Backlog by Opening Year (4 each).
-   Row 4: Backlog by Business Service, top 5 only (6), Resolution Outcome (6).
-   Row 5: Closed YTD by Root Cause (12).
+**2. Key numbers**
+- Total problems, Sev1/Sev2 count
+- Linked incidents and total customer-impact hours
+- Avg days to resolve vs. target
+- Reopen rate and repeat rate
 
-2. NEW BACKLOG AGE WIDGET (no admin)
-   One bar or donut with four data sources based on Current Backlog, filtered on Opened: 0-90 days (on or after 90 days ago), 91-180 (before 90 days ago AND on or after 180 days ago), 181-365 (before 180 AND on or after 365 days ago), 365+ (before 365 days ago). Count metric, no group by. Tell me how to check the buckets add up to Current Backlog (42) and that 365+ matches the 365+ Days tile (6). Replace the Backlog by Priority widget with this one.
+**3. What went wrong**
+- Top 5 root cause categories (count, % of total)
+- Top 3 recurring issues and how often they hit
 
-3. YTD CLOSURE RATE WITHOUT FORMULAS
-   Donut with two data sources: Closed YTD and Current Backlog (Count, no group by). Workload = Opening 35 + Opened 100 = 135 = Closed 93 + Backlog 42, so the Closed slice is about 68.9%. Show percentage data labels, rename slices "Closed" and "Still open", Closed green and Still open amber. Title "YTD workload closed". Fallbacks: 100% stacked bar, or a single score with the percentage typed into the title.
+**4. Fixes**
+- % permanent fix vs. workaround only
+- Overdue or open corrective actions
 
-4. EXTRA KPIs (add only if the data allows, and tell me which fields to use)
-   Net backlog change (Opened minus Closed YTD, shown as a single score or in a subtitle), mean time to resolve for Closed YTD, oldest open problem (max age or a top-5 oldest table), known error or workaround coverage, backlog by assignment group, and an ending-backlog-per-month line chart. Do not exceed about 7 tiles in the top row.
+**5. Team and area review for next year**
+- Top 5 applications or services by problem count and impact
+- Assignment groups with the longest resolution time or highest reopen rate
+- Recommendation: which areas get a deep-dive
 
-5. NAMING FIX FOR SINGLE SCORES
-   Best way to avoid the data source name and the header title both showing: turn the header on with the title, turn off the label or metric name in Display settings. If no toggle exists, rename the data source or metric to the exact title and leave the header off. For charts and tables, use the header and rename sources to short names such as "Opened" and "Closed".
+**6. QA and testing gaps**
+- % of problems tied to a release or change
+- Count by gap type: missing regression, env mismatch, no load test, untested edge case
+- Recommendation: specific test coverage improvements
 
-6. EXECUTIVE POLISH
-   - Color rule: green = good, amber = watch, red = risk. Red on 365+ Days, RCA Not Recorded, and Stale Backlog, with threshold colors on single scores (for example, 365+ Days above 0 is red). Volume tiles stay neutral.
-   - The same Opened and Closed colors in every chart.
-   - A short subtitle in Header and border on each widget, for example "Backlog by State: where work is stuck".
-   - Label Vendor and Lloyds clearly (for example "Vendor-owned" and "Lloyds-owned").
-   - Rename the "(empty)" root cause to "Not recorded" if possible. Consider an "RCA completeness %" tile.
-   - Limit the Business Service table to the top 5 plus "Other".
+**7. Recommendations and next steps**
+- 3-5 actions, each with an owner and target quarter
 
-7. INTERACTIVITY AND SHARING (if my permissions allow)
-   Dashboard filters (Business Service, Priority, Assignment group), chart drill-down to the underlying Problem records, and a weekly scheduled PDF email to leadership.
+**Copilot prompt (paste your exported data first)**
 
-Finish with a final checklist I can tick off, in the order I should do the work: layout, Backlog Age widget, closure donut, extra KPIs, naming and colors, filters and scheduling.
+"Using this problem record data, write a 1-page executive summary for 2026. Include total problems, top root cause themes, teams with the most impact, percentage tied to changes or QA gaps, permanent vs. workaround fixes, and 5 recommendations for next year. Keep it factual and flag any missing data."
+
+Since root cause notes are free text, ask Copilot to group them into themes first, then count them.
+
+I can also put this in a Word doc, or draft the full report if you share sample 
+
+
+
+**Copilot prompts (run in order, with your exported data in Excel)**
+
+**Step 1: Clean and theme the data**
+
+"Using the Short description, Cause notes, and Fix notes columns, classify each problem into one root cause theme: code defect, config/deployment, data issue, infrastructure, third-party, capacity/performance, security, or other. Add a Theme column. Also add a QA Gap column tagged: missing regression test, env mismatch, no load test, untested edge case, or none. Flag rows where notes are too thin to classify."
+
+**Step 2: Pull the metrics**
+
+"Create a summary table with: total problems, open vs. closed, count by priority, average days to resolve, reopen rate, and % with a permanent fix vs. workaround only. Then show count and % by Theme, by Assignment group, and by Business service. Highlight the top 5 in each."
+
+**Step 3: Find patterns**
+
+"Identify recurring issues: problems with similar causes or the same CI or service. List the top 5 repeat patterns with count, linked incident total, and which teams own them. Also list teams with the longest resolution time and highest reopen rate."
+
+**Step 4: Write the report**
+
+"Write a 1-page executive summary for 2026 problem management. Sections: Key numbers, What went wrong, Fixes status, Team hotspots, QA gaps, and 5 recommendations for 2027, each with an owner and target quarter. Use only the data provided, state percentages, and list any assumptions or missing data at the end."
+
+**Step 5: Leadership version**
+
+"Rewrite this for a VP audience in 150 words: three key messages and three decisions needed."
+
+**Action items for next year**
+
+**By theme:**
+- **Code defects:** Add mandatory regression tests for any area with repeat problems. Require code review on hotspot modules.
+- **Config/deployment:** Add pre-deploy config validation, automated rollback, and a release checklist.
+- **Infrastructure/capacity:** Run quarterly load tests and review capacity thresholds.
+- **Third party:** Review vendor SLAs and add fallback or alerting for critical dependencies.
+
+**By team:**
+- **QA:** Close the gap tags from Step 1. Add regression packs for the top 5 problem services, a test environment parity check, and a defect leakage target (e.g., under 5%).
+- **Engineering leads:** Deep-dive the top 3 services by problem count. Fix permanent-fix backlog first. Track reopen rate per team.
+- **Release/Change mgmt:** Review changes linked to problems, tighten emergency change criteria, and add post-implementation reviews.
+- **Operations/Monitoring:** Add alerts where problems were customer-detected, and track MTTD.
+- **Problem management:** Require a Root Cause Category on every record, set a 5-day RCA deadline, and review overdue actions monthly.
+
+**Suggested targets for 2027:**
+- Cut repeat problems by 30%
+- Permanent fix on 90% of closed Sev1/Sev2 problems
+- Reduce change-related problems by 25%
+
+Adjust these after you see your actual numbers. Want me to turn this into a Word doc or a one-page template with blanks to fill?
